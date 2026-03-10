@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم سمرقند | Restaurant Samarkand</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --gold: #ffd700;
+            --light: #f5f5f5;
+            --text: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--light);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Language Toggle */
+        .lang-switch {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: var(--primary);
+            color: white;
+            border: 2px solid var(--gold);
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .lang-switch:hover {
+            background: var(--gold);
+            color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(26,26,46,0.9), rgba(22,33,62,0.8)),
+                        url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1920') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .logo-container {
+            position: relative;
+            z-index: 1;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .logo {
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--gold);
+            text-shadow: 0 0 30px rgba(255,215,0,0.5);
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            background: var(--accent);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px;
+            box-shadow: 0 10px 30px rgba(233,69,96,0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(233,69,96,0.4);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid var(--gold);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26,26,46,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            padding: 15px 0;
+            transform: translateY(-100%);
+            transition: transform 0.3s;
+        }
+
+        nav.visible {
+            transform: translateY(0);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .menu-category {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+        }
+
+        .menu-category:hover {
+            transform: translateY(-10px);
+        }
+
+        .category-title {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px dashed #ddd;
+            transition: all 0.3s;
+        }
+
+        .menu-item:hover {
+            background: rgba(233,69,96,0.05);
+            margin: 0 -15px;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .item-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .item-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .price {
+            background: var(--primary);
+            color: var(--gold);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 1.1rem;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .gallery-item {
+            height: 250px;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Contact */
+        .contact-section {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            border-radius: 30px;
+            padding: 60px 40px;
+            margin-top: 40px;
+        }
+
+        .phone {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin: 20px 0;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .social-links {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 2px solid var(--gold);
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--primary);
+            transform: rotate(360deg);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 80px;
+        }
+
+        /* French Mode */
+        body.french {
+            direction: ltr;
+            font-family: 'Playfair Display', 'Tajawal', serif;
+        }
+
+        body.french .lang-switch {
+            right: 20px;
+            left: auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo { font-size: 3rem; }
+            h2 { font-size: 2rem; }
+            .menu-grid { grid-template-columns: 1fr; }
+            nav ul { gap: 20px; font-size: 0.9rem; }
+        }
+
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-text {
+            color: var(--gold);
+            font-size: 3rem;
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px var(--gold); }
+            to { text-shadow: 0 0 30px var(--gold), 0 0 50px var(--accent); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-text">سمرقند | Samarkand</div>
+    </div>
+
+    <!-- Language Switch -->
+    <button class="lang-switch" onclick="toggleLanguage()">
+        <span id="lang-text">Français</span>
+    </button>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <ul>
+            <li><a href="#home" data-ar="الرئيسية" data-fr="Accueil">الرئيسية</a></li>
+            <li><a href="#menu" data-ar="القائمة" data-fr="Menu">القائمة</a></li>
+            <li><a href="#gallery" data-ar="معرض الصور" data-fr="Galerie">معرض الصور</a></li>
+            <li><a href="#contact" data-ar="اتصل بنا" data-fr="Contact">اتصل بنا</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="logo-container">
+            <div class="logo">سمرقند</div>
+            <div class="tagline" data-ar="مذاق أصيل في كل قضمة" data-fr="Une saveur authentique à chaque bouchée">
+                مذاق أصيل في كل قضمة
+            </div>
+        </div>
+        <div>
+            <a href="#menu" class="cta-button" data-ar="استعرض القائمة" data-fr="Voir le Menu">استعرض القائمة</a>
+            <a href="tel:+212604955607" class="cta-button secondary" data-ar="اطلب الآن" data-fr="Commander">اطلب الآن</a>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu">
+        <h2 data-ar="قائمتنا المميزة" data-fr="Notre Menu Exclusif">قائمتنا المميزة</h2>
+        
+        <div class="menu-grid">
+            <!-- Tacos -->
+            <div class="menu-category">
+                <div class="category-title">
+                    <span class="category-icon">🌮</span>
+                    <span data-ar="تاكوس" data-fr="Tacos">تاكوس</span>
+                </div>
+                
+                <div class="menu-item">
+                    <div>
+                        <div class="item-name" data-ar="تاكو الدجاج" data-fr="Tacos Poulet">تاكو الدجاج</div>
+                        <div class="item-desc" data-ar="دجاج مشوي مع صوص خاص" data-fr="Poulet grillé avec sauce spéciale">دجاج مشوي مع صوص خاص</div>
+                    </div>
+                    <div class="price">35 DH</div>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <div class="item-name" data-ar="تاكو اللحم" data-fr="Tacos Viande Hachée">تاكو اللحم</div>
+                        <div class="item-desc" data-ar="لحم بقري طازج مع الخضروات" data-fr="Bœuf frais avec légumes">لحم بقري طازج مع الخضروات</div>
+                    </div>
+                    <div class="price">40 DH</div>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <div class="item-name" data-ar="تاكو مكسيكي" data-fr="Tacos Mexicain">تاكو مكسيكي</div>
+                        <div class="item-desc" data-ar="نكهات حارة أصيلة" data-fr="Saveurs épicées authentiques">نكهات حارة أصيلة</div>
+                    </div>
+                    <div class="price">38 DH</div>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <div class="item-name" data-ar="تاكو سمرقند" data-fr="Tacos Samarkand">تاكو سمرقند</div>
+                        <div class="item-desc" data-ar="الخلطة السرية للشيف" data-fr="Mélange secret du chef">الخلطة السرية للشيف</div>
+                    </div>
+                    <div class="price">40 DH</div>
+                </div>
+            </div>
+
+            <!-- Pizza -->
+            <div class="menu-category">
+                <div class="category-title">
+                    <span class="category-icon">🍕</span>
+                    <span data-ar="بيتزا" data-fr="Pizzas">بيتزا</span>
+                </div>
+                
+                <div class="menu-item">
+                    <div>
+                        <div class="item-name" data-ar="مارغريتا" data-fr="Margherita">مارغريتا</div>
+                        <div class="item-desc" data-ar="صلصة طماطم، موزاريلا، ريحان" data-fr="Sauce tomate, mozzarella, basilic">صلصة طماطم، موزاريلا، ريحان</div>
+                    </div>
+                    <div class="price">40 DH</div>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <div class="item-name" data-ar="بيبيروني" data-fr="Pepperoni">بيبيروني</div>
+                        <div class="item-desc" data-ar="بيبيروني حار مع جبن مذاب" data-fr="Pepperoni épicé avec fromage fondu">بيبيروني حار مع جبن مذاب</div>
+                    </div>
+                    <div class="price">45 DH</div>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <div class="item-name" data-ar="دجاج و فطر" data-fr="Poulet Champignons">دجاج و فطر</div>
+                        <div class="item-desc" data-ar="دجاج طري مع فطر طازج" data-fr="Poulet tendre avec champignons frais">دجاج طري مع فطر طازج</div>
+                    </div>
+                    <div class="price">42 DH</div>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <div class="item-name" data-ar="سمرقند سبيشل" data-fr="Samarkand Spéciale">سمرقند سبيشل</div>
+                        <div class="item-desc" data-ar="مكونات مختارة بعناية" data-fr="Ingrédients sélectionnés avec soin">مكونات مختارة بعناية</div>
+                    </div>
+                    <div class="price">45 DH</div>
+                </div>
+            </div>
+
+            <!-- Drinks -->
+            <div class="menu-category">
+                <div class="category-title">
+                    <span class="category-icon">🥤</span>
+                    <span data-ar="المشروبات" data-fr="Boissons">المشروبات</span>
+                </div>
+                
+                <div class="menu-item">
+                    <div>
+                        <div class="item-name" data-ar="عصير البرتقال الطازج" data-fr="Jus d'Orange Frais">عصير البرتقال الطازج</div>
+                    </div>
+                    <div class="price">15 DH</div>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <div class="item-name" data-ar="عصير الليمون بالنعناع" data-fr="Citronnade à la Menthe">عصير الليمون بالنعناع</div>
+                    </div>
+                    <div class="price">12 DH</div>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <div class="item-name" data-ar="عصير الفواكه المشكلة" data-fr="Jus de Fruits Mixtes">عصير الفواكه المشكلة</div>
+                    </div>
+                    <div class="price">18 DH</div>
+                </div>
+
+                <div class="menu-item">
+                    <div>
+                        <div class="item-name" data-ar="مشروبات غازية" data-fr="Boissons Gazeuses">مشروبات غازية</div>
+                    </div>
+                    <div class="price">10 DH</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <h2 data-ar="أجواء سمرقند" data-fr="L'Ambiance Samarkand">أجواء سمرقند</h2>
+        <div class="gallery">
+            <div class="gallery-item" style="background: linear-gradient(45deg, #1a1a2e, #16213e);">
+                <span data-ar="الديكور الداخلي" data-fr="Décoration Intérieure">الديكور الداخلي</span>
+            </div>
+            <div class="gallery-item" style="background: linear-gradient(45deg, #e94560, #ffd700);">
+                <span data-ar="أطباقنا الشهية" data-fr="Nos Plats Délicieux">أطباقنا الشهية</span>
+            </div>
+            <div class="gallery-item" style="background: linear-gradient(45deg, #16213e, #0f3460);">
+                <span data-ar="الجلسات الخارجية" data-fr="Terrasse Extérieure">الجلسات الخارجية</span>
+            </div>
+            <div class="gallery-item" style="background: linear-gradient(45deg, #ffd700, #e94560);">
+                <span data-ar="لحظات سعيدة" data-fr="Moments de Joie">لحظات سعيدة</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="contact-section">
+            <h2 style="color: white; margin-bottom: 20px;" data-ar="تواصل معنا" data-fr="Contactez-Nous">تواصل معنا</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;" data-ar="للطلبات والاستفسارات" data-fr="Pour commandes et informations">للطلبات والاستفسارات</p>
+            
+            <a href="tel:+212604955607" class="phone">+212 604-955607</a>
+            
+            <div class="social-links">
+                <a href="#" title="Instagram">📷</a>
+                <a href="#" title="Facebook">📘</a>
+           
